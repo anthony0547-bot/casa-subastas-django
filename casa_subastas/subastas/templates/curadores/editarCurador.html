@@ -1,0 +1,37 @@
+{% extends "plantilla.html" %}
+{% block title %}Editar Curador{% endblock %}
+{% block body %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <section class="panel p-4">
+      <h4 class="mb-3">Editar Curador</h4>
+      <form action="/procesarEdicionCurador/" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ curadorEditar.id }}">
+        <div class="mb-2">
+          <label class="form-label">Cédula</label>
+          <input type="text" name="cedula" maxlength="10" value="{{ curadorEditar.cedula }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Apellido</label>
+          <input type="text" name="apellido" value="{{ curadorEditar.apellido }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" name="nombre" value="{{ curadorEditar.nombre }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Especialidad</label>
+          <input type="text" name="especialidad" value="{{ curadorEditar.especialidad }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Correo Electrónico</label>
+          <input type="email" name="correo" value="{{ curadorEditar.correo }}" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Actualizar Curador</button>
+        <a href="/curadores/" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

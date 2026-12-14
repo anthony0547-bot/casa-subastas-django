@@ -1,0 +1,47 @@
+{% extends "plantilla.html" %}
+{% block title %}Editar Lote{% endblock %}
+{% block body %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <section class="panel p-4">
+      <h4 class="mb-3">Editar Lote: {{ loteEditar.codigo_catalogo }}</h4>
+      <form action="/procesarEdicionLote/" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ loteEditar.id }}">
+        <div class="mb-2">
+          <label class="form-label">Código de Catálogo</label>
+          <input type="text" name="codigo_catalogo" value="{{ loteEditar.codigo_catalogo }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Título de la Obra</label>
+          <input type="text" name="titulo_obra" value="{{ loteEditar.titulo_obra }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Autor o Época</label>
+          <input type="text" name="autor_epoca" value="{{ loteEditar.autor_epoca }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Precio Base ($)</label>
+          <input type="number" step="0.01" name="precio_base" value="{{ loteEditar.precio_base }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Descripción</label>
+          <textarea name="descripcion" class="form-control" rows="3" required>{{ loteEditar.descripcion }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Curador Especialista</label>
+          <select name="curador" class="form-select" required>
+            {% for c in curadores %}
+              <option value="{{ c.id }}" {% if c.id == loteEditar.curador.id %}selected{% endif %}>
+                {{ c.apellido }} {{ c.nombre }} ({{ c.especialidad }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Actualizar Lote</button>
+        <a href="/" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

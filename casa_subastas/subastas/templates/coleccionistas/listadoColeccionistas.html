@@ -1,0 +1,109 @@
+{% extends "plantilla.html" %}
+{% block title %}Coleccionistas{% endblock %}
+
+{% block body %}
+<div class="d-flex align-items-center gap-3 mb-4">
+  <div class="brand-icon"><i class="bi bi-people fs-4"></i></div>
+  <div>
+    <small class="text-uppercase text-primary fw-bold">Clientes</small>
+    <h2 class="mb-0">Coleccionistas Acreditados</h2>
+    <p class="text-muted mb-0">Compradores habilitados para participar y ofertar en subastas.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h5 class="card-title mb-3">Nuevo Coleccionista</h5>
+        <form action="/guardarColeccionista/" method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Cédula</label>
+            <input type="text" name="cedula" class="form-control" placeholder="Ej. 1714589632" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Apellido</label>
+            <input type="text" name="apellido" class="form-control" placeholder="Apellido" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" placeholder="Nombre" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="telefono" class="form-control" placeholder="Ej. 0991234567" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo Electrónico</label>
+            <input type="email" name="correo" class="form-control" placeholder="cliente@correo.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-save me-1"></i> Guardar Coleccionista
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h5 class="card-title mb-3">Coleccionistas Registrados</h5>
+        <div class="table-responsive">
+          <table id="tablaColeccionistas" class="table table-hover align-middle" style="width:100%">
+            <thead>
+              <tr>
+                <th>CÉDULA</th>
+                <th>COLECCIONISTA</th>
+                <th>TELÉFONO</th>
+                <th>CORREO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  $(document).ready(function() {
+    $('#tablaColeccionistas').DataTable({
+      ajax: {
+        url: '/api/coleccionistas/',
+        type: 'GET',
+        dataSrc: 'data'
+      },
+      columns: [
+        { data: 'cedula' },
+        { data: 'nombre_completo' },
+        { data: 'telefono' },
+        { data: 'correo' },
+        {
+          data: 'id',
+          orderable: false,
+          render: function(id) {
+            return `
+              <a href="/editarColeccionista/${id}" class="btn btn-warning btn-sm" title="Editar">
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <a href="/eliminarColeccionista/${id}" class="btn btn-danger btn-sm" title="Eliminar"
+                 onclick="return confirm('¿Seguro que deseas eliminar este coleccionista?');">
+                <i class="bi bi-trash"></i>
+              </a>
+            `;
+          }
+        }
+      ],
+      language: {
+        url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
+      }
+    });
+  });
+</script>
+{% endblock %}

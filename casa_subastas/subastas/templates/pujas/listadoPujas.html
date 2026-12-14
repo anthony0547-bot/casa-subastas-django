@@ -1,0 +1,111 @@
+{% extends "plantilla.html" %}
+{% block title %}Pujas y Ofertas{% endblock %}
+
+{% block body %}
+<div class="d-flex align-items-center gap-3 mb-4">
+  <div class="brand-icon"><i class="bi bi-hammer fs-4"></i></div>
+  <div>
+    <small class="text-uppercase text-primary fw-bold">Subasta en Vivo</small>
+    <h2 class="mb-0">Pujas y Ofertas</h2>
+    <p class="text-muted mb-0">Registro de ofertas económicas realizadas por los coleccionistas.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h5 class="card-title mb-3">Registrar Puja</h5>
+        <form action="/guardarPuja/" method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Lote en Subasta</label>
+            <select name="lote" class="form-select" required>
+              <option value="">-- Seleccione Lote --</option>
+              {% for l in lotes %}
+                <option value="{{ l.id }}">{{ l.codigo_catalogo }} - {{ l.titulo_obra }} (Base: ${{ l.precio_base }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Coleccionista</label>
+            <select name="coleccionista" class="form-select" required>
+              <option value="">-- Seleccione Coleccionista --</option>
+              {% for col in coleccionistas %}
+                <option value="{{ col.id }}">{{ col.apellido }} {{ col.nombre }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Monto Ofertado ($)</label>
+            <input type="number" step="0.01" name="monto_ofertado" class="form-control" placeholder="0.00" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-hammer me-1"></i> Registrar Oferta
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h5 class="card-title mb-3">Historial de Pujas</h5>
+        <div class="table-responsive">
+          <table id="tablaPujas" class="table table-hover align-middle" style="width:100%">
+            <thead>
+              <tr>
+                <th>LOTE</th>
+                <th>COLECCIONISTA</th>
+                <th>MONTO OFERTADO</th>
+                <th>FECHA</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  $(document).ready(function() {
+    $('#tablaPujas').DataTable({
+      ajax: {
+        url: '/api/pujas/',
+        type: 'GET',
+        dataSrc: 'data'
+      },
+      columns: [
+        { data: 'lote' },
+        { data: 'coleccionista' },
+        { data: 'monto_ofertado' },
+        { data: 'fecha_puja' },
+        {
+          data: 'id',
+          orderable: false,
+          render: function(id) {
+            return `
+              <a href="/editarPuja/${id}" class="btn btn-warning btn-sm" title="Editar">
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <a href="/eliminarPuja/${id}" class="btn btn-danger btn-sm" title="Eliminar"
+                 onclick="return confirm('¿Seguro que deseas eliminar esta puja?');">
+                <i class="bi bi-trash"></i>
+              </a>
+            `;
+          }
+        }
+      ],
+      language: {
+        url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
+      }
+    });
+  });
+</script>
+{% endblock %}

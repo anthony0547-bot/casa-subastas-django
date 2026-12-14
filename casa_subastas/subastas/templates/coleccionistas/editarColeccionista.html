@@ -1,0 +1,37 @@
+{% extends "plantilla.html" %}
+{% block title %}Editar Coleccionista{% endblock %}
+{% block body %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <section class="panel p-4">
+      <h4 class="mb-3">Editar Coleccionista</h4>
+      <form action="/procesarEdicionColeccionista/" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ coleccionistaEditar.id }}">
+        <div class="mb-2">
+          <label class="form-label">Cédula</label>
+          <input type="text" name="cedula" maxlength="10" value="{{ coleccionistaEditar.cedula }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Apellido</label>
+          <input type="text" name="apellido" value="{{ coleccionistaEditar.apellido }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" name="nombre" value="{{ coleccionistaEditar.nombre }}" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Teléfono</label>
+          <input type="text" name="telefono" value="{{ coleccionistaEditar.telefono }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Correo Electrónico</label>
+          <input type="email" name="correo" value="{{ coleccionistaEditar.correo }}" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Actualizar Coleccionista</button>
+        <a href="/coleccionistas/" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

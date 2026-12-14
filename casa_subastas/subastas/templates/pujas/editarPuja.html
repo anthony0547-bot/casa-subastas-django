@@ -1,0 +1,45 @@
+{% extends "plantilla.html" %}
+{% block title %}Editar Puja{% endblock %}
+{% block body %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <section class="panel p-4">
+      <h4 class="mb-3">Editar Puja</h4>
+      <form action="/procesarEdicionPuja/" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ pujaEditar.id }}">
+
+        <div class="mb-2">
+          <label class="form-label">Lote</label>
+          <select name="lote" class="form-select" required>
+            {% for l in lotes %}
+              <option value="{{ l.id }}" {% if l.id == pujaEditar.lote.id %}selected{% endif %}>
+                {{ l.codigo_catalogo }} - {{ l.titulo_obra }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Coleccionista</label>
+          <select name="coleccionista" class="form-select" required>
+            {% for col in coleccionistas %}
+              <option value="{{ col.id }}" {% if col.id == pujaEditar.coleccionista.id %}selected{% endif %}>
+                {{ col.cedula }} - {{ col.apellido }} {{ col.nombre }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Monto Ofertado ($)</label>
+          <input type="number" step="0.01" name="monto_ofertado" value="{{ pujaEditar.monto_ofertado }}" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Actualizar Puja</button>
+        <a href="/pujas/" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

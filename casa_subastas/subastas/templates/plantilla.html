@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Casa de Subastas de Arte y Antigüedades">
+  <title>{% block title %}Galería & Subastas{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/vendors/bootstrap-icons/bootstrap-icons.css' %}">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a class="brand-mark" href="/" aria-label="Galería Subastas">
+          <span class="brand-icon"><i class="bi bi-bank2" aria-hidden="true"></i></span>
+          <span class="brand-copy">
+            <span class="brand-title">Galería Arte</span>
+            <span class="brand-subtitle">Casa de Subastas</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">
+          <span class="nav-icon"><i class="bi bi-easel" aria-hidden="true"></i></span>
+          <span class="nav-text">Lotes de Catálogo</span>
+        </a>
+        <a class="nav-link {% if 'curador' in request.path %}active{% endif %}" href="/curadores/">
+          <span class="nav-icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+          <span class="nav-text">Curadores</span>
+        </a>
+        <a class="nav-link {% if 'coleccionista' in request.path %}active{% endif %}" href="/coleccionistas/">
+          <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="nav-text">Coleccionistas</span>
+        </a>
+        <a class="nav-link {% if 'puja' in request.path %}active{% endif %}" href="/pujas/">
+          <span class="nav-icon"><i class="bi bi-hammer" aria-hidden="true"></i></span>
+          <span class="nav-text">Pujas y Ofertas</span>
+        </a>
+        <a class="nav-link" href="/admin/" target="_blank">
+          <span class="nav-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+          <span class="nav-text">Panel Django Admin</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <img class="avatar-img avatar-md sidebar-user-avatar" src="{% static 'assets/images/avatar/avatar-1.jpg' %}" alt="Administrador">
+        <strong>Administrador</strong>
+        <small>Subastas Activas</small>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span class="sidebar-footer-text">Sistema operativo</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white">
+        <div class="container-fluid px-3 px-lg-4">
+          <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="navbar-actions ms-auto">
+            <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema" title="Cambiar tema">
+              <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+            </button>
+
+            <div class="dropdown">
+              <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img class="avatar-img avatar-sm" src="{% static 'assets/images/avatar/avatar-1.jpg' %}" alt="Admin">
+                <span class="profile-name d-none d-sm-inline">Galería Central</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="/admin/">Administración</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          {% if messages %}
+            {% for mensaje in messages %}
+              <div class="alert {% if mensaje.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+                {{ mensaje }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          {% block body %}{% endblock %}
+        </div>
+      </main>
+
+      <footer class="admin-footer">
+        <div class="container-fluid px-3 px-lg-4">
+          <span>Casa de Subastas de Arte y Antigüedades &copy; 2026</span>
+          <span>Gestión de Catálogo y Pujas</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
